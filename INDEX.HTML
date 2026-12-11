@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday to Mahir’s Brother-in-Law!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    touch-action: manipulation;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: Georgia, serif;
+    color: white;
+    background: #080909;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 12px;
+}
+
+/* BACKGROUND */
+.background,
+.moon,
+.stars {
+    pointer-events: none !important;
+}
+
+.background {
+    z-index: -2;
+}
+
+/* MOON */
+.moon {
+    position: fixed;
+    top: 8%;
+    right: 12%;
+    font-size: 48px;
+    color: white;
+    filter: drop-shadow(0 0 20px #fff);
+    animation: moonGlow 4s infinite alternate;
+    z-index: 0;
+}
+
+@keyframes moonGlow {
+    from { opacity: .65; }
+    to { opacity: 1; }
+}
+
+/* STARS */
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    font-size: 12px;
+    animation: starMove 5s infinite ease-in-out alternate;
+}
+
+@keyframes starMove {
+    from {
+        transform: translateY(0) scale(.7);
+        opacity: .3;
+    }
+    to {
+        transform: translateY(-25px) scale(1.3);
+        opacity: 1;
+    }
+}
+
+/* MAIN CARD */
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    min-height: 540px;
+    padding: 35px 22px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(25, 27, 27, 0.92);
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow: 0 15px 60px rgba(0,0,0,.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* PAGES */
+.page {
+    display: none;
+    width: 100%;
+    position: relative;
+    z-index: 3;
+}
+
+.page.active {
+    display: block;
+    animation: pageShow .6s ease;
+}
+
+@keyframes pageShow {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 43px);
+    line-height: 1.25;
+    margin: 20px 0;
+    color: #eee8d9;
+    text-shadow: 0 0 20px rgba(235,225,200,.3);
+}
+
+h2 {
+    font-size: 25px;
+    color: #d8d4c6;
+    margin: 15px 0;
+}
+
+p {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #d2d2cd;
+    margin: 15px 0;
+}
+
+.emoji {
+    font-size: 72px;
+    margin: 15px;
+    animation: floating 3s infinite ease-in-out;
+}
+
+@keyframes floating {
+    50% { transform: translateY(-13px); }
+}
+
+/* BUTTONS */
+button {
+    display: inline-block;
+    position: relative;
+    z-index: 99;
+    border: 1px solid rgba(255,255,255,.3);
+    padding: 14px 25px;
+    margin: 12px 5px;
+    border-radius: 30px;
+    color: #fff;
+    background: linear-gradient(135deg,#777d70,#343b35);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+    font-family: Arial, sans-serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+button:active {
+    transform: scale(0.96);
+    background: #777d70;
+}
+
+/* PERSON IMAGE */
+.profile {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #d8d4c6;
+    box-shadow: 0 0 30px rgba(220,220,200,.3);
+    margin: 15px auto;
+    display: block;
+}
+
+.dua {
+    color: #e4dfcc;
+    font-size: 16px;
+    line-height: 2;
+}
+
+/* CAKE */
+.cake-area {
+    position: relative;
+    width: 230px;
+    height: 180px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cake {
+    font-size: 115px;
+    cursor: pointer;
+    position: relative;
+    transition: .4s;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.cake:active {
+    transform: scale(.9);
+}
+
+.knife {
+    position: absolute;
+    top: 0;
+    right: 5px;
+    font-size: 38px;
+    opacity: 0;
+    transform: rotate(-45deg) translateY(-30px);
+    transition: .5s;
+    pointer-events: none;
+}
+
+.cake.cut {
+    animation: cakeCut .9s forwards;
+}
+
+@keyframes cakeCut {
+    0% { transform: rotate(0) scale(1); }
+    40% { transform: rotate(-12deg) scale(1.1); }
+    100% { transform: rotate(8deg) scale(.85); opacity: .5; }
+}
+
+.slice {
+    display: inline-block;
+    font-size: 55px;
+    opacity: 0;
+    transform: translateX(0);
+    pointer-events: none;
+}
+
+.slice.show {
+    animation: sliceMove 1.2s forwards;
+}
+
+@keyframes sliceMove {
+    to {
+        opacity: 1;
+        transform: translateX(45px) rotate(20deg);
+    }
+}
+
+/* CELEBRATION */
+#confetti {
+    font-size: 25px;
+    line-height: 2;
+}
+
+.celebrate {
+    animation: celebrate .5s infinite alternate;
+}
+
+@keyframes celebrate {
+    from { transform: scale(1); }
+    to { transform: scale(1.15); }
+}
+
+.small {
+    font-size: 13px;
+    color: #aaa99d;
+}
+
+@media(max-width:380px) {
+    .container {
+        padding: 25px 15px;
+        min-height: 490px;
+    }
+
+    h1 { font-size: 29px; }
+    .profile {
+        width: 145px;
+        height: 145px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="moon">☾</div>
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+    <!-- STEP 1: COVER -->
+    <section class="page active" id="page1">
+        <div class="emoji">🎁</div>
+        <p class="small">A LITTLE SURPRISE FOR YOU</p>
+        <h1>A Special Day</h1>
+        <p>
+            Something beautiful is waiting
+            just for you.
+        </p>
+        <p>Are you ready to discover it?</p>
+
+        <button type="button" onclick="nextPage(2)">
+            Open Your Gift ✨
+        </button>
+    </section>
+
+    <!-- STEP 2: BIRTHDAY WISH -->
+    <section class="page" id="page2">
+        <p class="small">A DAY FULL OF BLESSINGS</p>
+
+        <img
+            src="https://i.postimg.cc/NGW9Y40D/FB-IMG-1781190923027.jpg"
+            alt="Birthday Person"
+            class="profile"
+        >
+
+        <h1>Happy Birthday!</h1>
+        <h1>🖤DULA_VAI🖤</h1>
+        <h2 id="personName">Dear Special Person</h2>
+
+        <p class="dua">
+            ❤❤ ---May Allah bless my lovely sister and brother-in-law--- 
+            with a lifetime of happiness, endless love, peace,
+            good health and countless beautiful memories. 
+            May your life together always shine with joy 
+            -------and blessings.----🖤🖤
+        </p>
+
+        <h2>آمين يا رب العالمين 🤲</h2>
+
+        <button type="button" onclick="nextPage(3)">
+            Next Surprise 🎂
+        </button>
+    </section>
+
+    <!-- STEP 3: CAKE CUTTING -->
+    <section class="page" id="page3">
+        <p class="small">THE MOMENT IS HERE</p>
+        <h1>Let's Cut The Cake!</h1>
+        <p>Touch the cake below to cut it.</p>
+
+        <div class="cake-area">
+            <div class="cake" id="cake" onclick="cutCake()">
+                🎂
+            </div>
+            <div class="knife" id="knife">
+                🔪
+            </div>
+            <span class="slice" id="slice">
+                🍰
+            </span>
+        </div>
+
+        <p id="cakeMessage">
+            Make a beautiful wish!
+        </p>
+
+        <button type="button" id="cutButton" onclick="cutCake()">
+            Cut The Cake ✨
+        </button>
+
+        <button
+            type="button"
+            id="celebrateButton"
+            onclick="nextPage(4)"
+            style="display:none"
+        >
+            Continue Celebration 🎉
+        </button>
+    </section>
+
+    <!-- STEP 4: FINAL CELEBRATION -->
+    <section class="page" id="page4">
+        <div class="emoji celebrate">🎉</div>
+        <h1>Happy Birthday!</h1>
+        <h2>May Allah Bless You 🤲</h2>
+
+        <div id="confetti">
+            🎊 ✨ 🎉 🎈 🎊
+        </div>
+
+        <p>
+            🖤🖤--"May Allah bless your beautiful bond with 
+            endless happiness, love and prosperity."--❤❤
+        </p>
+
+        <h2>Stay Blessed!</h2>
+        <p class="small">
+            A little surprise made with love and care.
+        </p>
+
+        <button type="button" onclick="restart()">
+            Start Again ↻
+        </button>
+    </section>
+
+</div>
+
+<script>
+/* GENERATE MOVING STARS */
+const stars = document.getElementById("stars");
+for (let i = 0; i < 45; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.innerHTML = "✦";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDuration = (2 + Math.random() * 5) + "s";
+    star.style.animationDelay = Math.random() * 4 + "s";
+    stars.appendChild(star);
+}
+
+/* PAGE NAVIGATION */
+function nextPage(number) {
+    const pages = document.querySelectorAll(".page");
+    const targetPage = document.getElementById("page" + number);
+
+    if (!targetPage) {
+        console.error("Page not found:", number);
+        return;
+    }
+
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
+
+    targetPage.classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "auto"
+    });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+}
+
+/* CELEBRATION SOUND */
+function playCelebration() {
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audio = new AudioContext();
+
+        [523, 659, 784, 1046].forEach((frequency, index) => {
+            const oscillator = audio.createOscillator();
+            const gain = audio.createGain();
+
+            oscillator.connect(gain);
+            gain.connect(audio.destination);
+
+            oscillator.frequency.value = frequency;
+            oscillator.type = "sine";
+
+            const start = audio.currentTime + index * 0.16;
+
+            gain.gain.setValueAtTime(0.08, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
+
+            oscillator.start(start);
+            oscillator.stop(start + 0.3);
+        });
+    } catch (error) {
+        console.log("Audio unavailable");
+    }
+}
+
+/* CAKE CUTTING */
+let cakeAlreadyCut = false;
+
+function cutCake() {
+    if (cakeAlreadyCut) return;
+    cakeAlreadyCut = true;
+
+    const cake = document.getElementById("cake");
+    const knife = document.getElementById("knife");
+    const slice = document.getElementById("slice");
+
+    cake.classList.add("cut");
+    knife.style.opacity = "1";
+    knife.style.transform = "rotate(-45deg) translateY(0)";
+
+    document.getElementById("cakeMessage").innerHTML = "The cake has been cut! 🎂";
+    document.getElementById("cutButton").disabled = true;
+
+    setTimeout(() => {
+        cake.innerHTML = "🍰";
+        slice.classList.add("show");
+        playCelebration();
+
+        document.getElementById("cakeMessage").innerHTML = "Congratulations! 🎉 Time to celebrate!";
+        document.getElementById("celebrateButton").style.display = "inline-block";
+        document.getElementById("cutButton").style.display = "none";
+    }, 900);
+}
+
+/* RESTART WEBSITE */
+function restart() {
+    cakeAlreadyCut = false;
+    document.getElementById("cake").innerHTML = "🎂";
+    document.getElementById("cake").classList.remove("cut");
+    document.getElementById("slice").classList.remove("show");
+    document.getElementById("knife").style.opacity = "0";
+    document.getElementById("knife").style.transform = "rotate(-45deg) translateY(-30px)";
+    document.getElementById("cakeMessage").innerHTML = "Make a beautiful wish!";
+    document.getElementById("cutButton").style.display = "inline-block";
+    document.getElementById("cutButton").disabled = false;
+    document.getElementById("celebrateButton").style.display = "none";
+
+    nextPage(1);
+}
+</script>
+
+</body>
+</html>
